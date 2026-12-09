@@ -7,7 +7,7 @@ services:
     networks:
       - url-shortener-net
     ports:
-      - "8089:80"
+      - "32238:80"
     restart: unless-stopped
 
 networks:
