@@ -6,9 +6,10 @@ This is a simple URL shortener application built with Go and Docker. App can be 
 
 - Go
 - Docker
-- Postgres
+- [opt] Postgres
     - used schema is `urlshortener`
     - table `keys` is created automatically
+    - default is sqlite, use postgres repo in main.go
 - [opt] Just (for running justfile)
 - [opt] Http Client Extension (for endpoint tests)
 
@@ -20,7 +21,9 @@ This is a simple URL shortener application built with Go and Docker. App can be 
 2. Add the following environment variables to the file:
 
 ```
-DSN=host=192.168.88.221 port=5432 user=postgres password=SECRET sslmode=disable timezone=UTC connect_timeout=5 search_path=uslshortener
+DSN=file:urlshortener.db
+### Example for postgres
+#DSN=host=192.168.88.221 port=5432 user=postgres password=SECRET sslmode=disable timezone=UTC connect_timeout=5 search_path=uslshortener
 PORT=80
 DOMAIN=localhost
 PROTOCOL=http
@@ -34,7 +37,9 @@ PROTOCOL=http
 git clone https://github.com/kamildemocko/URLShortener.git
 ```
 
-2. Create network and make sure DB server has access to the same network
+2. Create network and make sure DB server has access to the same network 
+
+- only do this step if using remote postgresql DB
 
 ```
 docker network url-shortener-net

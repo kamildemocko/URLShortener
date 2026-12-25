@@ -8,7 +8,7 @@ import (
 	"time"
 	"urlshortener/internal/config"
 	"urlshortener/internal/handlers"
-	"urlshortener/internal/repo/postgres"
+	postgres "urlshortener/internal/repo/sqlitedb"
 	"urlshortener/internal/routes"
 
 	"github.com/joho/godotenv"
@@ -24,7 +24,7 @@ func main() {
 		Dsn:        os.Getenv("DSN"),
 	}
 
-	repo, err := postgres.InitPostgresDB(config.Dsn)
+	repo, err := postgres.InitSqliteDB(config.Dsn)
 	if err != nil {
 		log.Fatal(err)
 	}
