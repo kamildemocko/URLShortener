@@ -25,6 +25,7 @@ func (u *URLHandler) HandleSetShortKey(w http.ResponseWriter, r *http.Request) {
 			randKey := generateRandomKey(8)
 			exists, err := u.Config.Repository.KeyExists(randKey)
 			if err != nil {
+				log.Println(err)
 				u.HandleErrorPage(w, r, err.Error())
 				return
 			}
