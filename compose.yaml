@@ -8,8 +8,8 @@ services:
       - "32238:80"
     volumes:
       - type: bind
-        source: /app/urlshortener.db
-        target: /srv/appdata/urlshortener/urlshortener.db
+        source: /app/database
+        target: /srv/appdata/urlshortener
         read_only: false
     env_file:
       - .env

@@ -5,6 +5,8 @@ import (
 	"database/sql"
 	"fmt"
 	"log"
+	"os"
+	"path/filepath"
 	"time"
 	"urlshortener/internal/repo"
 
@@ -17,6 +19,10 @@ type sqliteRepository struct {
 
 func InitSqliteDB(dsn string) (repo.Repository, error) {
 	log.Println("connecting to DB")
+
+	if err := os.MkdirAll(filepath.Dir(dsn), 0755); err != nil {
+		log.Fatal(err)
+	}
 
 	db, err := sql.Open("sqlite", dsn)
 	if err != nil {

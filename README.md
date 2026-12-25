@@ -21,7 +21,7 @@ This is a simple URL shortener application built with Go and Docker. App can be 
 2. Add the following environment variables to the file:
 
 ```
-DSN=file:urlshortener.db
+DSN=database/urlshortener.db
 ### Example for postgres
 #DSN=host=192.168.88.221 port=5432 user=postgres password=SECRET sslmode=disable timezone=UTC connect_timeout=5 search_path=uslshortener
 PORT=80
