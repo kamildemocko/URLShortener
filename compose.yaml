@@ -4,12 +4,6 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: url-shortener
-    networks:
-      - url-shortener-net
     ports:
       - "32238:80"
     restart: unless-stopped
-
-networks:
-  url-shortener-net:
-    external: true
