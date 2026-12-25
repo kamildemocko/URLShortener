@@ -7,10 +7,7 @@ services:
     ports:
       - "32238:80"
     volumes:
-      - type: bind
-        source: /app/database
-        target: /srv/appdata/urlshortener
-        read_only: false
+      - /srv/appdata/urlshortener:/app/database
     env_file:
       - .env
     restart: unless-stopped
