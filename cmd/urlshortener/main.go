@@ -15,9 +15,8 @@ import (
 )
 
 func main() {
-	if err := godotenv.Load(); err != nil {
-		log.Fatal(err)
-	}
+	_ = godotenv.Load()
+
 	config := config.Config{
 		WebPort:    os.Getenv("PORT"),
 		PathPrefix: "/",

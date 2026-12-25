@@ -16,8 +16,6 @@ FROM alpine:latest
 
 WORKDIR /app
 
-COPY .env .
-
 COPY --from=builder /app/app .
 
 EXPOSE 80
